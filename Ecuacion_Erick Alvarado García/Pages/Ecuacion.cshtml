@@ -1,0 +1,130 @@
+﻿@page
+@model Ecuacion_Erick_Alvarado_García.Pages.EcuacionModel
+
+<h1>Evaluación de la expresión (ax + by)<sup>n</sup></h1>
+
+<h2>Fórmula utilizada</h2>
+
+<p>
+    La expresión que se evalúa es:
+</p>
+
+<p>
+    <strong>(ax + by)<sup>n</sup></strong>
+</p>
+
+<p>
+    Para desarrollarla se utiliza el binomio:
+</p>
+
+<p>
+    <strong>
+        (ax + by)<sup>n</sup> =
+        Σ C(n,k)(ax)<sup>n-k</sup>(by)<sup>k</sup>
+    </strong>
+</p>
+
+<p>
+    La combinación se calcula con:
+</p>
+
+<p>
+    <strong>C(n,k) = n! / (k!(n-k)!)</strong>
+</p>
+
+<p>
+    Donde:
+</p>
+
+<ul>
+    <li><strong>a, b, x, y:</strong> valores capturados por el usuario.</li>
+    <li><strong>n:</strong> exponente de la expresión.</li>
+    <li><strong>k:</strong> contador que va desde 0 hasta n.</li>
+    <li><strong>Σ:</strong> indica que se suman todos los términos generados.</li>
+    <li><strong>!</strong> representa factorial.</li>
+</ul>
+
+<p>
+    Esta aplicación permite evaluar la expresión matemática
+    <strong>(ax + by)<sup>n</sup></strong> utilizando el desarrollo del binomio.
+</p>
+
+<form method="post">
+    <div>
+        <label>Valor de a:</label>
+        <input type="number" step="0.01" name="A" required value="@Model.A" />
+    </div>
+
+    <br />
+
+    <div>
+        <label>Valor de b:</label>
+        <input type="number" step="0.01" name="B" required value="@Model.B" />
+    </div>
+
+    <br />
+
+    <div>
+        <label>Valor de x:</label>
+        <input type="number" step="0.01" name="X" required value="@Model.X" />
+    </div>
+
+    <br />
+
+    <div>
+        <label>Valor de y:</label>
+        <input type="number" step="0.01" name="Y" required value="@Model.Y" />
+    </div>
+
+    <br />
+
+    <div>
+        <label>Valor de n:</label>
+        <input type="number" name="N" min="0" required value="@Model.N" />
+    </div>
+
+    <br />
+
+    <button type="submit">Calcular expresión</button>
+</form>
+
+@if (Model.ResultadoCalculado)
+{
+    <hr />
+
+    <h2>Resultado</h2>
+
+    <p><strong>Expresión:</strong> (@Model.A x @Model.X + @Model.B x @Model.Y)<sup>@Model.N</sup></p>
+
+    <p><strong>Valor de ax:</strong> @Model.AX</p>
+    <p><strong>Valor de by:</strong> @Model.BY</p>
+
+    <p><strong>Resultado final:</strong></p>
+    <h3>@Model.Resultado</h3>
+
+    <h2>Desarrollo por binomio</h2>
+
+    <table border="1" cellpadding="8">
+        <thead>
+            <tr>
+                <th>k</th>
+                <th>C(n,k)</th>
+                <th>(ax)<sup>n-k</sup></th>
+                <th>(by)<sup>k</sup></th>
+                <th>Término</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.Terminos)
+            {
+                <tr>
+                    <td>@item.K</td>
+                    <td>@item.Combinacion</td>
+                    <td>@item.PotenciaAX</td>
+                    <td>@item.PotenciaBY</td>
+                    <td>@item.Termino</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
